@@ -4,6 +4,7 @@ import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import profileImage from '@/assets/profile-image.png';
 import { useTypewriter } from '@/hooks/use-typewriter';
+import { FEATURES } from '@/data/features';
 
 const Hero = () => {
   const titles = [
@@ -51,7 +52,7 @@ const Hero = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              Great code is just the beginning
+              Turning ideas into scalable software
             </motion.h1>
 
             {/* Typewriter subtitle */}
@@ -88,12 +89,14 @@ const Hero = () => {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <a href="/cv.txt" download>
-                <Button variant="sbOutline" size="lg">
-                  <Download className="mr-2 h-4 w-4" />
-                  Download CV
-                </Button>
-              </a>
+              {FEATURES.heroDownloadCv && (
+                <a href="/cv.txt" download>
+                  <Button variant="sbOutline" size="lg">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download CV
+                  </Button>
+                </a>
+              )}
               <Link to="/certifications">
                 <Button variant="sbDarkOutline" size="lg">
                   Certifications Card
@@ -161,9 +164,11 @@ const Hero = () => {
                     <p className="text-xs uppercase tracking-widest text-sb-text-black-soft font-bold">Featured Role</p>
                     <p className="font-serif font-bold text-sb-house">Software Engineer</p>
                   </div>
-                  <span className="px-3 py-1 bg-sb-accent text-white font-bold text-xs rounded-full shadow-sm">
-                    Open to Work
-                  </span>
+                  {FEATURES.openToWorkBadge && (
+                    <span className="px-3 py-1 bg-sb-accent text-white font-bold text-xs rounded-full shadow-sm">
+                      Open to Work
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

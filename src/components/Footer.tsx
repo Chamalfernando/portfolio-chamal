@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Linkedin, Github } from 'lucide-react';
+import { FEATURES } from '@/data/features';
 
 const Footer = () => {
   return (
@@ -12,7 +13,7 @@ const Footer = () => {
               Chamal Fernando
             </h3>
             <p className="text-sb-text-white-soft text-sm leading-relaxed max-w-sm mb-6">
-              Computer Science Graduate from the University of Colombo School of Computing with 1+ years of hands-on experience in software engineering in the FinTech domain.
+              Computer Science Graduate from the University of Colombo School of Computing with 1.5+ years of hands-on experience in software engineering in the FinTech domain.
             </p>
             <div className="flex gap-4">
               <a
@@ -46,7 +47,7 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h4 className="text-sm font-bold tracking-widest uppercase text-white mb-4">
-              Developer Menu
+              Menu
             </h4>
             <ul className="space-y-3">
               <li>
@@ -75,14 +76,16 @@ const Footer = () => {
           {/* About/Community */}
           <div>
             <h4 className="text-sm font-bold tracking-widest uppercase text-white mb-4">
-              Contact & Resume
+              {FEATURES.footerDownloadCv ? 'Contact & Resume' : 'Contact'}
             </h4>
             <ul className="space-y-3">
-              <li>
-                <a href="/cv.txt" download className="text-sb-text-white-soft hover:text-white transition-colors text-sm font-semibold">
-                  Download CV (PDF)
-                </a>
-              </li>
+              {FEATURES.footerDownloadCv && (
+                <li>
+                  <a href="/cv.txt" download className="text-sb-text-white-soft hover:text-white transition-colors text-sm font-semibold">
+                    Download CV (PDF)
+                  </a>
+                </li>
+              )}
               <li>
                 <a href="mailto:chamaldeshitha2001@gmail.com" className="text-sb-text-white-soft hover:text-white transition-colors text-sm font-semibold">
                   Contact Support (Direct Email)

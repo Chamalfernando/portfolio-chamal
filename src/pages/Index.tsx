@@ -8,6 +8,7 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
 import FloatingFrap from '@/components/FloatingFrap';
+import { FEATURES } from '@/data/features';
 
 const Index = () => {
   return (
@@ -18,10 +19,10 @@ const Index = () => {
       <Education />
       <Projects />
       <LatestBlogs />
-      <Contact />
+      {FEATURES.contactSection && <Contact />}
       <Footer />
       <ScrollToTop />
-      <FloatingFrap />
+      {FEATURES.inquiryWidget && <FloatingFrap />}
     </main>
   );
 };

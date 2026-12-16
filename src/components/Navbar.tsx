@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Code2, Sparkles, FileText, Briefcase, Award, BookOpen, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { FEATURES } from '@/data/features';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -35,7 +36,7 @@ const Navbar = () => {
     { name: 'Work Experience', href: '/work-experience' },
     { name: 'Certifications', href: '/certifications' },
     { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: '/#contact' },
+    ...(FEATURES.contactSection ? [{ name: 'Contact', href: '/#contact' }] : []),
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -100,16 +101,18 @@ const Navbar = () => {
 
         {/* CTA Button & Mobile Menu Toggle */}
         <div className="flex items-center gap-3">
-          <a href="/cv.txt" download className="hidden sm:inline-block">
-            <Button
-              variant="sbFilled"
-              size="sm"
-              className="rounded-full text-xs font-bold gap-1.5 px-4"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              Resume
-            </Button>
-          </a>
+          {FEATURES.navbarResume && (
+            <a href="/cv.txt" download className="hidden sm:inline-block">
+              <Button
+                variant="sbFilled"
+                size="sm"
+                className="rounded-full text-xs font-bold gap-1.5 px-4"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Resume
+              </Button>
+            </a>
+          )}
 
           {/* Mobile Menu Button */}
           <button
@@ -155,14 +158,16 @@ const Navbar = () => {
                   </a>
                 );
               })}
-              <div className="pt-2 border-t border-sb-border/20 mt-2 flex justify-between items-center">
-                <a href="/cv.txt" download className="w-full">
-                  <Button variant="sbFilled" className="w-full justify-center gap-2">
-                    <FileText className="w-4 h-4" />
-                    Download Resume
-                  </Button>
-                </a>
-              </div>
+              {FEATURES.navbarResume && (
+                <div className="pt-2 border-t border-sb-border/20 mt-2 flex justify-between items-center">
+                  <a href="/cv.txt" download className="w-full">
+                    <Button variant="sbFilled" className="w-full justify-center gap-2">
+                      <FileText className="w-4 h-4" />
+                      Download Resume
+                    </Button>
+                  </a>
+                </div>
+              )}
             </div>
           </motion.div>
         )}

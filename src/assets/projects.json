@@ -53,7 +53,7 @@
     "longDescription": "June 2025 – Dec 2025\n\n• Developed a core business module of the eFinancials system to streamline the business partner onboarding process, enabling secure management of customer details (KYC) including personal information, contact data, and risk profiling\n• Delivered key functionality covering user role management, audit trails, category updates, and customer inquiry and maintenance operations\n• Responsible for building scalable frontend components, integrating backend APIs, and ensuring data accuracy and security across modules",
     "demoLink": "",
     "githubLink1": "",
-    "isVisible": "true"
+    "isVisible": "false"
   },
   {
     "id": 5,
